@@ -72,7 +72,7 @@ function M.setup()
       else models.cycle_adapters(cmd.fargs) end
     end, { desc = 'CodeCompanion: Swap to (or between) adapters' } },
     { '?', 'CodexAgents', codex_threads.command, {
-      desc = 'CodeCompanion: Inspect local or Mac Codex subagents',
+      desc = 'CodeCompanion: Inspect local Codex subagents',
       complete = codex_threads.complete,
     } },
   })

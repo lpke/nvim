@@ -9,39 +9,11 @@ local CLIENT_INFO = {
   version = '1.0.0',
 }
 
-local REMOTE_APP_SERVER = table.concat({
-  'node_path=$(find "$HOME/.local/share/fnm/node-versions"',
-  '-type f -path "*/installation/bin/node" -perm -111',
-  '2>/dev/null | sort | tail -n 1);',
-  'if [ -n "$node_path" ]; then',
-  'PATH="$(dirname "$node_path"):$HOME/.local/share/npm/bin:$PATH";',
-  'export PATH;',
-  'fi;',
-  'exec "$HOME/.local/share/npm/bin/codex" app-server',
-}, ' ')
-
 local clients = {}
 
 local function command_for(host)
   if host == 'local' then
     return { 'codex', 'app-server' }
-  end
-
-  if host == 'mbp' then
-    return {
-      'ssh',
-      '-T',
-      '-o',
-      'BatchMode=yes',
-      '-o',
-      'ConnectTimeout=8',
-      '-o',
-      'ServerAliveInterval=15',
-      '-o',
-      'ServerAliveCountMax=2',
-      'mbp',
-      REMOTE_APP_SERVER,
-    }
   end
 
   return nil

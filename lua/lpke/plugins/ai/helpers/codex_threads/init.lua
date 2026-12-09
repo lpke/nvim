@@ -199,10 +199,6 @@ local function scope_choices()
     label = 'Local · all subagents',
     host = 'local',
   })
-  table.insert(choices, {
-    label = 'Mac · all subagents over ssh mbp',
-    host = 'mbp',
-  })
   return choices
 end
 
@@ -990,13 +986,8 @@ function M.open(scope_name)
     })
   elseif scope_name == 'local' then
     open_dashboard({ label = 'Local · all subagents', host = 'local' })
-  elseif scope_name == 'mbp' or scope_name == 'mac' then
-    open_dashboard({
-      label = 'Mac · all subagents over ssh mbp',
-      host = 'mbp',
-    })
   else
-    notify('Usage: :CodexAgents [current|local|mbp]', vim.log.levels.WARN)
+    notify('Usage: :CodexAgents [current|local]', vim.log.levels.WARN)
   end
 end
 
@@ -1027,7 +1018,7 @@ function M.command(cmd)
 end
 
 function M.complete(arg_lead)
-  local choices = { 'current', 'local', 'mbp' }
+  local choices = { 'current', 'local' }
   return vim.tbl_filter(function(value)
     return vim.startswith(value, arg_lead)
   end, choices)

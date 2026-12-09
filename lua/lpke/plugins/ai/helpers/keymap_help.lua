@@ -113,7 +113,7 @@ local sections = {
       { description = 'Refresh overview', modes = { n = 'r' } },
       { description = 'Next / previous agent', modes = { n = { 'J', 'K' } } },
       {
-        description = 'Choose current / local / Mac source',
+        description = 'Choose current / local source',
         modes = { n = 's' },
       },
       {
